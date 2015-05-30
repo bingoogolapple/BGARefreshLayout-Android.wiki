@@ -1,6 +1,6 @@
-#### 基本使用
+#### 怎样使用？
 
-1. [依赖库配置](./Configuration)
+1. [基本使用配置](./Configuration)
 2. [类似新浪微博下拉刷新效果](./NormalRefreshStyle)
 3. [慕课网下拉刷新效果](./iMoocRefreshStyle)
 4. [类似QQ好友列表黏性下拉刷新效果](./StickinessRefreshStyle)
