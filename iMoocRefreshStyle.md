@@ -8,4 +8,4 @@ TODO
 
 ***
 
-[类似QQ好友列表黏性下拉刷新效果](https://github.com/bingoogolapple/BGARefreshLayout-Android/wiki/StickinessRefreshStyle)
+[类似QQ好友列表黏性下拉刷新效果](./StickinessRefreshStyle)

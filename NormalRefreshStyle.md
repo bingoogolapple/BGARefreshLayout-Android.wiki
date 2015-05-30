@@ -8,4 +8,4 @@ TODO
 
 ***
 
-[慕课网下拉刷新效果](https://github.com/bingoogolapple/BGARefreshLayout-Android/wiki/iMoocRefreshStyle)
+[慕课网下拉刷新效果](./iMoocRefreshStyle)
