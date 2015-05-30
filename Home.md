@@ -6,9 +6,9 @@
 加载（类似新浪微博上拉加载更多）更多效果。开发者可以继承BGARefreshViewHolder这个抽象类，实现
 相应地抽象方法做出格式各样的下拉刷新和上拉加载更多效果。
 
-## 基本使用
+## 使用
 
-1. [依赖库配置](./Configuration)
+1. [基本使用配置](./Configuration)
 2. [类似新浪微博下拉刷新效果](./NormalRefreshStyle)
 3. [慕课网下拉刷新效果](./iMoocRefreshStyle)
 4. [类似QQ好友列表黏性下拉刷新效果](./StickinessRefreshStyle)
