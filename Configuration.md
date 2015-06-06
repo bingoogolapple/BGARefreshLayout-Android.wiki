@@ -87,7 +87,7 @@ public class ModuleNameActivity extends AppCompatActivity implements BGARefreshL
         // 在这里加载更多数据，或者更具产品需求实现上拉刷新也可以
 
         // 加载完毕后在UI线程结束加载更多
-        mRefreshLayout.endRefreshing();
+        mRefreshLayout.endLoadingMore();
     }
 
 }
