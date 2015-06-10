@@ -90,6 +90,18 @@ public class ModuleNameActivity extends AppCompatActivity implements BGARefreshL
         mRefreshLayout.endLoadingMore();
     }
 
+    // 通过代码方式控制进入正在刷新状态。应用场景：某些应用在activity的onStart方法中调用，自动进入正在刷新状态获取最新数据
+    public void beginRefreshing() {
+        mRefreshLayout.beginRefreshing();
+        onBGARefreshLayoutBeginRefreshing(mRefreshLayout);
+    }
+
+    // 通过代码方式控制进入加载更多状态
+    public void beginLoadingMore() {
+        mRefreshLayout.beginLoadingMore();
+        onBGARefreshLayoutBeginLoadingMore(mRefreshLayout);
+    }
+
 }
 ```
 
