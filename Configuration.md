@@ -47,7 +47,7 @@ public class ModuleNameActivity extends AppCompatActivity implements BGARefreshL
         initRefreshLayout();
     }
 
-    private void initRefreshLayout() {
+    private void initRefreshLayout(BGARefreshLayout refreshLayout) {
         mRefreshLayout = (BGARefreshLayout) findViewById(R.id.rl_modulename_refresh);
         // 为BGARefreshLayout设置代理
         mRefreshLayout.setDelegate(this);
@@ -68,38 +68,86 @@ public class ModuleNameActivity extends AppCompatActivity implements BGARefreshL
         refreshViewHolder.setRefreshViewBackgroundColorRes(refreshViewBackgroundColorRes);
         // 设置下拉刷新控件的背景drawable资源id
         refreshViewHolder.setRefreshViewBackgroundDrawableRes(refreshViewBackgroundDrawableRes);
-        // 可选配置  -------------END
-
         // 设置自定义头部视图（也可以不用设置）     参数1：自定义头部视图（例如广告位）， 参数2：上拉加载更多是否可用
         mRefreshLayout.setCustomHeaderView(mBanner, false);
+        // 可选配置  -------------END
     }
 
     @Override
     public void onBGARefreshLayoutBeginRefreshing(BGARefreshLayout refreshLayout) {
         // 在这里加载最新数据
 
-        // 加载完毕后在UI线程结束下拉刷新
-        mRefreshLayout.endRefreshing();
+        if (mIsNetworkEnabled) {
+            // 如果网络可用，则加载网络数据
+            new AsyncTask<Void, Void, Void>() {
+
+                @Override
+                protected Void doInBackground(Void... params) {
+                    try {
+                        Thread.sleep(MainActivity.LOADING_DURATION);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                    return null;
+                }
+
+                @Override
+                protected void onPostExecute(Void aVoid) {
+                    // 加载完毕后在UI线程结束下拉刷新
+                    mRefreshLayout.endRefreshing();
+                    mDatas.addAll(0, DataEngine.loadNewData());
+                    mAdapter.setDatas(mDatas);
+                }
+            }.execute();
+        } else {
+            // 网络不可用，结束下拉刷新
+            Toast.makeText(this, "网络不可用", Toast.LENGTH_SHORT).show();
+            mRefreshLayout.endRefreshing();
+        }
     }
 
     @Override
-    public void onBGARefreshLayoutBeginLoadingMore(BGARefreshLayout refreshLayout) {
+    public boolean onBGARefreshLayoutBeginLoadingMore(BGARefreshLayout refreshLayout) {
         // 在这里加载更多数据，或者更具产品需求实现上拉刷新也可以
 
-        // 加载完毕后在UI线程结束加载更多
-        mRefreshLayout.endLoadingMore();
+        if (mIsNetworkEnabled) {
+            // 如果网络可用，则异步加载网络数据，并返回true，显示正在加载更多
+            new AsyncTask<Void, Void, Void>() {
+
+                @Override
+                protected Void doInBackground(Void... params) {
+                    try {
+                        Thread.sleep(MainActivity.LOADING_DURATION);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                    return null;
+                }
+
+                @Override
+                protected void onPostExecute(Void aVoid) {
+                    // 加载完毕后在UI线程结束加载更多
+                    mRefreshLayout.endLoadingMore();
+                    mAdapter.addDatas(DataEngine.loadMoreData());
+                }
+            }.execute();
+
+            return true;
+        } else {
+            // 网络不可用，返回false，不显示正在加载更多
+            Toast.makeText(this, "网络不可用", Toast.LENGTH_SHORT).show();
+            return false;
+        }
     }
 
     // 通过代码方式控制进入正在刷新状态。应用场景：某些应用在activity的onStart方法中调用，自动进入正在刷新状态获取最新数据
     public void beginRefreshing() {
         mRefreshLayout.beginRefreshing();
-        onBGARefreshLayoutBeginRefreshing(mRefreshLayout);
     }
 
     // 通过代码方式控制进入加载更多状态
     public void beginLoadingMore() {
         mRefreshLayout.beginLoadingMore();
-        onBGARefreshLayoutBeginLoadingMore(mRefreshLayout);
     }
 
 }
