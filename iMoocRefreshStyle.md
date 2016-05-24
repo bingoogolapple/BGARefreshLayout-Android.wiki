@@ -1,6 +1,6 @@
 # 慕课网下拉刷新效果
 
-![Image of GridView示例](https://raw.githubusercontent.com/bingoogolapple/BGARefreshLayout-Android/master/screenshots/5.gif)
+![Image of 慕课网下拉刷新示例](http://7xk9dj.com1.z0.glb.clouddn.com/refreshlayout/screenshots/bga_refreshlayout2.gif)
 
 ```java
 /**
